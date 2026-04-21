@@ -20,6 +20,11 @@ export const navigationItems: NavItem[] = [
     icon: 'folder'
   },
   {
+    name: 'AI Tutor',
+    href: '/ai-personal-tutor',
+    icon: 'code'
+  },
+  {
     name: 'Education',
     href: '/education',
     icon: 'academic-cap'

@@ -39,7 +39,7 @@ declare module 'framer-motion' {
     span: ComponentType<MotionSpanProps>;
     a: ComponentType<MotionAnchorProps>;
     button: ComponentType<MotionButtonProps>;
-    [key: string]: ComponentType<any>;
+    [key: string]: ComponentType<Record<string, unknown>>;
   };
   export const AnimatePresence: ComponentType<{ children?: ReactNode; mode?: string; initial?: boolean }>;
   export const useAnimation: () => unknown;

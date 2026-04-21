@@ -18,7 +18,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
    */
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    if ((window as any).__flowiseInit) return;
+    if ((window as Window & { __flowiseInit?: boolean }).__flowiseInit) return;
 
     try {
       const script = document.createElement('script');
