@@ -146,11 +146,11 @@ export const teachingExperience: Experience[] = [
 export const education = [
   {
     id: 'masters-it',
-    institution: 'Cebu Institute of Technology (CIT)',
+    institution: 'Cebu Institute of Technology - University (CIT-U)',
     degree: 'Master of Science in Information Technology',
     startDate: '2008-01-01',
-    endDate: '2026-03-12',
-    description: 'Advanced studies in information technology, software engineering, and research methodologies'
+    endDate: '2026-05-12',
+    description: 'Graduated with a Master of Science in Information Technology, with advanced studies in software engineering, information systems, and research methodologies'
   },
   {
     id: 'bs-computer-science',

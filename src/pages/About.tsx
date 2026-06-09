@@ -97,16 +97,21 @@ export const About: React.FC = () => {
             {/* Profile Photo */}
             <div className="mb-8">
               <img 
-                src="/profile.jpg" 
+                src="/graduation-avatar.jpg"
                 alt="Wilson A. Gayo" 
-                className="w-32 h-32 md:w-40 md:h-40 rounded-full mx-auto object-cover shadow-lg border-4 border-white dark:border-gray-800 transition-colors duration-300"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = '/profile.jpg';
+                }}
+                className="w-32 h-32 md:w-40 md:h-40 rounded-full mx-auto object-cover object-top shadow-lg border-4 border-white dark:border-gray-800 transition-colors duration-300"
               />
             </div>
             
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed mb-8 transition-colors duration-300">
-              Experienced Software Developer, Educator, and Technology Leader with over 18 years 
-              in the industry. Passionate about enterprise software development, teaching, and 
-              mentoring the next generation of developers.
+              Experienced Software Developer, Educator, and Technology Leader with over 18 years
+              in the industry. Recently graduated with a Master of Science in Information Technology
+              from Cebu Institute of Technology - University (CIT-U), with a strong focus on enterprise
+              software development, teaching, and mentoring the next generation of developers.
             </p>
             
             {/* Profile Information */}

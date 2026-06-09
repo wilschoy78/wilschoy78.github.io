@@ -18,7 +18,7 @@ export const Resume: React.FC = () => {
     github: 'https://github.com/wilschoy78',
     linkedin: 'https://linkedin.com/in/wilson-gayo',
     googleDev: 'https://developers.google.com/profile/u/111695751234782502699?utm_source=developer.android.com',
-    summary: 'Experienced Software Developer, Educator, and Technology Leader with over 18 years in the industry. Passionate about enterprise software development, teaching, and mentoring the next generation of developers. Specialized in full-stack Java/J2EE and Node.js development.'
+    summary: 'Experienced Software Developer, Educator, and Technology Leader with over 18 years in the industry. Recently graduated with a Master of Science in Information Technology from Cebu Institute of Technology - University (CIT-U). Passionate about enterprise software development, teaching, and mentoring the next generation of developers. Specialized in full-stack Java/J2EE and Node.js development.'
   };
 
   // Skills

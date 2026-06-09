@@ -92,8 +92,8 @@ export const Home: React.FC = () => {
                   transition={{ duration: 0.6, delay: 0.3 }}
                   className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed"
                 >
-                  I specialize in building modern web applications and APIs using cutting-edge technologies. 
-                  With 7+ years of experience, I help businesses streamline their development processes and create scalable solutions.
+                  I build modern web applications and APIs while combining deep industry experience with academic leadership.
+                  I recently graduated with a Master of Science in Information Technology from Cebu Institute of Technology - University (CIT-U).
                 </motion.p>
               </div>
 
@@ -177,9 +177,13 @@ export const Home: React.FC = () => {
               <div className="w-full max-w-md mx-auto">
                 <div className="relative">
                   <img 
-                    src="/profile.jpg" 
+                    src="/graduation-avatar.jpg"
                     alt="Wilson Gayo" 
-                    className="w-80 h-80 rounded-full mx-auto object-cover shadow-2xl border-8 border-white"
+                    onError={(event) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = '/profile.jpg';
+                    }}
+                    className="w-80 h-80 rounded-full mx-auto object-cover object-top shadow-2xl border-8 border-white"
                   />
                   <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full opacity-10 animate-pulse"></div>
                 </div>
