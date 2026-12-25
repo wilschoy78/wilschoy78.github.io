@@ -1,5 +1,8 @@
 {
   "name": "Wilson Gayo - Portfolio",
   "description": "Wilson Gayo - Full Stack Developer, IT Consultant & ERPNext Implementor",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
