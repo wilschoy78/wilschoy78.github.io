@@ -54,7 +54,15 @@ npm install
 npm run dev
 ```
 
-4. Open your browser and visit `http://localhost:5173`
+4. Open your browser and visit `http://localhost:3000` (includes both the frontend and `/api/chat` endpoint)
+
+## 🤖 AI Portfolio Assistant
+
+The site includes a built-in floating assistant powered by server-side Gemini AI (`POST /api/chat`) with automatic local search fallback over the portfolio's data (including static GitHub Pages deployments).
+
+- Set `GEMINI_API_KEY` in your server environment (see `.env.example`) to enable live AI responses.
+- Full architecture, retrieval design, security safeguards, and customization instructions: [`AI_CHATBOT_IMPLEMENTATION.md`](./AI_CHATBOT_IMPLEMENTATION.md)
+- Curated FAQ reference: [`CHATBOT_QA.md`](./CHATBOT_QA.md)
 
 ## 🏗️ Build
 
