@@ -1,368 +1,320 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Github, Linkedin, Mail, Code, Database, Server, Play, Award, Smartphone } from 'lucide-react';
+import {
+  ArrowRight,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  Code2,
+  Database,
+  Server,
+  Play,
+  Award,
+  Smartphone,
+  ExternalLink,
+  Layers,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getFeaturedProjects } from '../data/projects';
+import { contactInfo, professionalSummary, socialLinks } from '../data/navigation';
+import { certifications } from '../data/certifications';
+import { ProjectPreview } from '../components/ui/ProjectPreview';
 
 /**
- * Home page component with hero section, skills preview, and featured projects
+ * Home page reading canonical profile, featured projects, and metrics from shared data modules.
  */
 export const Home: React.FC = () => {
-  // Inline data for featured projects
-  const featuredProjects = [
-    {
-      id: 'arrays-presentation',
-      title: 'Interactive Arrays Presentation',
-      description: 'Educational 3D visualization of array data structures with interactive examples and animations',
-      technologies: ['JavaScript', 'Three.js', 'WebGL', 'CSS3'],
-      imageUrl: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=3D%20array%20data%20structure%20visualization%20educational%20interactive%20programming%20concept&image_size=landscape_4_3',
-      presentationUrl: '/arrays.html',
-      isPresentation: true
-    },
-    {
-      id: '1',
-      title: 'E-Commerce Platform',
-      description: 'Full-stack e-commerce solution with React, Node.js, and MongoDB',
-      technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      imageUrl: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20e-commerce%20website%20interface%20clean%20design%20shopping%20cart%20product%20grid&image_size=landscape_4_3',
-      githubUrl: 'https://github.com/wilschoy78/ecommerce-platform'
-    },
-    {
-      id: '2',
-      title: 'Task Management API',
-      description: 'RESTful API built with NestJS and PostgreSQL for task management',
-      technologies: ['NestJS', 'PostgreSQL', 'JWT', 'Swagger'],
-      imageUrl: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=API%20documentation%20interface%20swagger%20endpoints%20clean%20technical%20design&image_size=landscape_4_3',
-      githubUrl: 'https://github.com/wilschoy78/task-api'
-    },
-    {
-      id: '3',
-      title: 'Analytics Dashboard',
-      description: 'Real-time analytics dashboard with interactive charts and data visualization',
-      technologies: ['Vue.js', 'D3.js', 'Express', 'Socket.io'],
-      imageUrl: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=analytics%20dashboard%20charts%20graphs%20data%20visualization%20modern%20interface&image_size=landscape_4_3',
-      githubUrl: 'https://github.com/wilschoy78/analytics-dashboard'
-    }
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const featuredProjects = getFeaturedProjects();
+
+  const coreSkills = [
+    { name: 'Java / J2EE', icon: Code2, note: '20 yrs' },
+    { name: 'Spring & APIs', icon: Server, note: '12 yrs' },
+    { name: 'Node.js & NestJS', icon: Server, note: '7 yrs' },
+    { name: 'Angular & React', icon: Layers, note: '6 yrs' },
+    { name: 'ERPNext & Moodle', icon: Layers, note: '8 yrs' },
+    { name: 'MySQL & MongoDB', icon: Database, note: '18 yrs' },
   ];
 
-  // Inline data for top skills
-  const topSkills = [
-    { name: 'React', icon: Code, proficiency: 5 },
-    { name: 'Node.js', icon: Database, proficiency: 5 },
-    { name: 'TypeScript', icon: Code, proficiency: 4 },
-    { name: 'MongoDB', icon: Database, proficiency: 4 },
-    { name: 'PostgreSQL', icon: Database, proficiency: 4 },
-    { name: 'NestJS', icon: Server, proficiency: 5 }
+  const heroSocials = socialLinks.filter((s) =>
+    ['GitHub', 'LinkedIn', 'Credly', 'Google Developers'].includes(s.name)
+  );
+
+  const socialIconMap: Record<string, React.ComponentType<{ size?: number }>> = {
+    github: Github,
+    linkedin: Linkedin,
+    award: Award,
+    google: Smartphone,
+  };
+
+  const metrics = [
+    { value: professionalSummary.experienceLabel, label: 'Years of Experience' },
+    { value: professionalSummary.projectsCompletedLabel, label: 'Projects Completed' },
+    { value: String(certifications.length), label: 'AI & Credly Credentials' },
+    { value: '15+', label: 'Years Teaching CS & IT' },
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
       {/* Hero Section */}
-      <section className="section-padding bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-purple-900">
+      <section className="section-padding bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="space-y-6"
             >
               <div className="space-y-4">
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight"
-                >
+                <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                  {contactInfo.location} · {contactInfo.availability}
+                </p>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
                   Hi, I'm{' '}
-                  <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    Wilson Gayo
+                  <span className="text-blue-600 dark:text-blue-400">
+                    {contactInfo.displayName}
                   </span>
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 font-medium"
-                >
-                  Freelance Software Developer
-                </motion.p>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed"
-                >
-                  I build modern web applications and APIs while combining deep industry experience with academic leadership.
-                  I recently graduated with a Master of Science in Information Technology from Cebu Institute of Technology - University (CIT-U).
-                </motion.p>
+                </h1>
+                <p className="text-xl text-gray-700 dark:text-gray-200 font-medium">
+                  {professionalSummary.title}
+                </p>
+                <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-xl">
+                  {professionalSummary.description}
+                </p>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-col sm:flex-row gap-4"
-              >
-                <Link to="/projects" className="btn-primary inline-flex items-center justify-center space-x-2">
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                <Link
+                  to="/projects"
+                  className="btn-primary inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                >
                   <span>View My Work</span>
-                  <ArrowRight size={20} />
+                  <ArrowRight size={18} />
                 </Link>
                 <Link
                   to="/resume"
-                  className="btn-secondary inline-flex items-center justify-center space-x-2"
+                  className="btn-secondary inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  <Download size={20} />
+                  <FileText size={18} />
                   <span>View Resume</span>
                 </Link>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="flex space-x-4"
-              >
-                <a
-                  href="https://github.com/wilschoy78"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-white hover:bg-gray-700 transition-colors duration-200"
-                  aria-label="GitHub"
-                >
-                  <Github size={24} />
-                </a>
-                <a
-                  href="https://linkedin.com/in/wilson-gayo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white hover:bg-blue-700 transition-colors duration-200"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={24} />
-                </a>
-                <a
-                  href="https://www.credly.com/users/wilson-gayo/badges#credly"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center text-white hover:bg-orange-700 transition-colors duration-200"
-                  aria-label="Credly"
-                >
-                  <Award size={24} />
-                </a>
-                <a
-                  href="https://developers.google.com/profile/u/111695751234782502699?utm_source=developer.android.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white hover:bg-blue-600 transition-colors duration-200"
-                  aria-label="Google Developers"
-                >
-                  <Smartphone size={24} />
-                </a>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {heroSocials.map((link) => {
+                  const Icon = socialIconMap[link.icon] ?? Github;
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-150"
+                      aria-label={link.name}
+                      title={link.name}
+                    >
+                      <Icon size={18} />
+                    </a>
+                  );
+                })}
                 <Link
                   to="/contact"
-                  className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center text-white hover:bg-green-700 transition-colors duration-200"
+                  className="w-10 h-10 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-150"
                   aria-label="Contact"
+                  title="Contact"
                 >
-                  <Mail size={24} />
+                  <Mail size={18} />
                 </Link>
-              </motion.div>
+              </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="relative"
+              transition={{ duration: 0.4, delay: 0.08 }}
+              className="flex justify-center lg:justify-end"
             >
-              <div className="w-full max-w-md mx-auto">
-                <div className="relative">
-                  <img 
+              <div className="w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-800 shadow-sm">
+                {!avatarFailed ? (
+                  <img
                     src="/graduation-avatar.jpg"
-                    alt="Wilson Gayo" 
-                    onError={(event) => {
-                      event.currentTarget.onerror = null;
-                      event.currentTarget.src = '/profile.jpg';
-                    }}
-                    className="w-80 h-80 rounded-full mx-auto object-cover object-top shadow-2xl border-8 border-white"
+                    alt={contactInfo.fullName}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarFailed(true)}
+                    className="w-full h-full object-cover object-top"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full opacity-10 animate-pulse"></div>
-                </div>
+                ) : (
+                  <img
+                    src="/profile.jpg"
+                    alt={contactInfo.fullName}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top"
+                  />
+                )}
               </div>
             </motion.div>
+          </div>
+
+          {/* Full-width Key Metrics Row */}
+          <div className="mt-14 pt-10 border-t border-gray-200 dark:border-gray-800 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {metrics.map((metric) => (
+              <div key={metric.label} className="space-y-1">
+                <p className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white tabular-nums">
+                  {metric.value}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{metric.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Skills Preview Section */}
-      <section className="section-padding bg-white dark:bg-gray-800 transition-colors duration-300">
+      {/* Core Technologies Preview */}
+      <section className="section-padding bg-gray-50 dark:bg-gray-950">
         <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Core Technologies</h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              I work with modern technologies to build scalable and efficient solutions
-            </p>
-          </motion.div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+                Core Technologies
+              </h2>
+              <p className="text-base text-gray-600 dark:text-gray-400 max-w-xl">
+                Enterprise backends, modern web frameworks, ERP rollouts, and academic LMS platforms.
+              </p>
+            </div>
+            <Link
+              to="/skills"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>View All Skills</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {topSkills.map((skill, index) => {
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {coreSkills.map((skill) => {
               const Icon = skill.icon;
               return (
-                <motion.div
-                  key={skill.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="card p-6 text-center hover:shadow-xl transition-all duration-300"
-                >
-                  <Icon size={40} className="mx-auto mb-3 text-blue-600 dark:text-blue-400" />
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{skill.name}</h3>
-                  <div className="flex justify-center space-x-1">
-                    {[...Array(5)].map((_, i) => (
-                      <div
-                        key={i}
-                        className={`w-2 h-2 rounded-full ${
-                          i < skill.proficiency ? 'bg-blue-600 dark:bg-blue-500' : 'bg-gray-200 dark:bg-gray-700'
-                        }`}
-                      />
-                    ))}
+                <div key={skill.name} className="card p-5 space-y-3">
+                  <Icon size={24} className="text-blue-600 dark:text-blue-400" />
+                  <div className="space-y-0.5">
+                    <h3 className="font-semibold text-sm text-gray-900 dark:text-white">
+                      {skill.name}
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
+                      {skill.note}
+                    </p>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mt-8"
-          >
-            <Link to="/skills" className="btn-secondary inline-flex items-center space-x-2">
-              <span>View All Skills</span>
-              <ArrowRight size={20} />
-            </Link>
-          </motion.div>
         </div>
       </section>
 
       {/* Featured Projects Section */}
-      <section className="section-padding bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+      <section className="section-padding bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
         <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Featured Projects</h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Here are some of my recent projects that showcase my skills and experience
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="card overflow-hidden group"
-              >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={project.imageUrl}
-                    alt={project.title}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{project.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  {project.isPresentation ? (
-                    <a
-                      href={project.presentationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
-                    >
-                      <Play size={16} />
-                      <span>Launch Presentation</span>
-                    </a>
-                  ) : (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700 font-medium"
-                    >
-                      <Github size={16} />
-                      <span>View Code</span>
-                    </a>
-                  )}
-                </div>
-              </motion.div>
-            ))}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+                Featured Projects
+              </h2>
+              <p className="text-base text-gray-600 dark:text-gray-400 max-w-xl">
+                Recent institutional portals, ERPNext implementations, POS systems, and interactive
+                educational tools.
+              </p>
+            </div>
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>View All Projects</span>
+              <ArrowRight size={16} />
+            </Link>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="text-center mt-12"
-          >
-            <Link to="/projects" className="btn-primary inline-flex items-center space-x-2">
-              <span>View All Projects</span>
-              <ArrowRight size={20} />
-            </Link>
-          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredProjects.map((project) => {
+              const yearLabel = project.endDate
+                ? new Date(project.endDate).getFullYear()
+                : `${new Date(project.startDate).getFullYear()} – Ongoing`;
+
+              return (
+                <article key={project.id} className="card overflow-hidden flex flex-col group">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-800">
+                    <ProjectPreview
+                      project={project}
+                      className="transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2 tabular-nums">
+                      <span className="capitalize">{project.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{yearLabel}</span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed flex-1">
+                      {project.description}
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-5">
+                      {project.technologies.slice(0, 4).join(' · ')}
+                    </p>
+                    <div className="flex items-center gap-4 pt-3 border-t border-gray-100 dark:border-gray-800">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+                        >
+                          {project.category === 'tool' ? <Play size={14} /> : <ExternalLink size={14} />}
+                          <span>{project.category === 'tool' ? 'Launch' : 'Live Site'}</span>
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+                        >
+                          <Github size={14} />
+                          <span>Source Code</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="section-padding bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="container-max">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center text-white"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Start Your Project?</h2>
-            <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              Let's discuss how I can help bring your ideas to life with modern web technologies
-            </p>
+      <section className="section-padding bg-gray-900 dark:bg-gray-950 border-t border-gray-800 text-white">
+        <div className="container-max text-center space-y-5">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Ready to Start Your Project?
+          </h2>
+          <p className="text-base md:text-lg text-gray-300 max-w-2xl mx-auto">
+            Let's discuss custom software, ERPNext rollouts, Moodle LMS deployments, or technical
+            consulting tailored to your organization.
+          </p>
+          <div className="pt-2">
             <Link
               to="/contact"
-              className="bg-white text-blue-600 hover:bg-gray-100 font-medium py-3 px-8 rounded-lg transition-colors duration-200 inline-flex items-center space-x-2"
+              className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-7 rounded-lg transition-colors duration-150 whitespace-nowrap"
             >
               <span>Get In Touch</span>
-              <ArrowRight size={20} />
+              <ArrowRight size={18} />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

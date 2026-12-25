@@ -1,5 +1,7 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
-
-export const SITE_TITLE = 'Wilson | Personal Portfolio Website';
-export const SITE_DESCRIPTION = '';
+// Global site metadata constants
+export const SITE_TITLE = 'Wilson Gayo - Portfolio';
+export const SITE_DESCRIPTION =
+  'Wilson Gayo - Full Stack Developer, IT Consultant, Educator & ERPNext Implementor';
+export const SITE_URL = 'https://wilschoy78.github.io';
+export const CV_DOWNLOAD_URL = '/wilson-gayo-cv-2025.pdf';
+export const CV_FILENAME = 'wilson-gayo-cv-2025.pdf';

@@ -1,112 +1,275 @@
 import type { Certification } from '../types';
 
+/**
+ * Complete catalog of IBM SkillsBuild Completed Learning (18) and Credly Credentials (9)
+ * stored locally under /public/ibm-skillsbuild/certificates/
+ */
 export const certifications: Certification[] = [
+  // Credly Credentials (9)
+  {
+    id: 'credly-ai-fundamentals',
+    title: 'Artificial Intelligence Fundamentals',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Artificial Intelligence Fundamentals (Earn a credential!)/Artificial Intelligence Fundamentals.pdf',
+    description: 'Earned digital credential covering core AI concepts, ethics, NLP, ML, and Watson Studio.',
+  },
+  {
+    id: 'credly-advanced-algorithms',
+    title: 'Building AI Solutions Using Advanced Algorithms and Open Source Frameworks',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Building AI Solutions Using Advanced Algorithms and Open Source Frameworks.pdf',
+    description: 'Credential focused on designing AI workflows with open-source frameworks and algorithms.',
+  },
+  {
+    id: 'credly-trustworthy-ai',
+    title: 'Building Trustworthy AI Enterprise Solutions',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Building Trustworthy AI Enterprise Solutions.pdf',
+    description: 'Governance, reliability, transparency, and fairness principles for enterprise AI systems.',
+  },
+  {
+    id: 'credly-get-started-ai',
+    title: 'Get Started with Artificial Intelligence',
+    issuer: 'IBM Developer · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Get started with artificial intelligence %7C IBM Developer.pdf',
+    description: 'IBM Developer credential introducing practical AI fundamentals and application patterns.',
+  },
+  {
+    id: 'credly-ai-ethics',
+    title: 'AI Ethics',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Artificial Intelligence Fundamentals (Earn a credential!)/AI Ethics.pdf',
+    description: 'AI Fundamentals track badge covering responsible design, bias mitigation, and transparency.',
+  },
+  {
+    id: 'credly-ml-dl',
+    title: 'Machine Learning and Deep Learning',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Artificial Intelligence Fundamentals (Earn a credential!)/Machine Learning and Deep Learning.pdf',
+    description: 'AI Fundamentals track badge covering supervised, unsupervised, and neural network models.',
+  },
+  {
+    id: 'credly-nlp-cv',
+    title: 'Natural Language Processing and Computer Vision',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Artificial Intelligence Fundamentals (Earn a credential!)/Natural Language Processing and Computer Vision.pdf',
+    description: 'AI Fundamentals track badge exploring text understanding and image recognition systems.',
+  },
+  {
+    id: 'credly-watson-studio',
+    title: 'Run AI Models with IBM Watson Studio',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Artificial Intelligence Fundamentals (Earn a credential!)/Run AI Models with IBM Watson Studio.pdf',
+    description: 'Hands-on AI Fundamentals track badge for training and running models in IBM Watson Studio.',
+  },
+  {
+    id: 'credly-future-ai',
+    title: 'Your Future in AI: The Job Landscape',
+    issuer: 'IBM SkillsBuild · Credly',
+    date: '2025',
+    group: 'credly',
+    credentialUrl:
+      '/ibm-skillsbuild/certificates/Credly/Artificial Intelligence Fundamentals (Earn a credential!)/Your Future in AI- The Job Landscape.pdf',
+    description: 'AI Fundamentals track badge examining evolving AI roles and career pathways.',
+  },
+
+  // Completed Learning (18)
   {
     id: 'intro-llm',
     title: 'Introduction to Large Language Models',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Introduction to Large Language Models.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/0 - Introduction to Large Language Models.pdf',
-    description: 'Foundational understanding of Large Language Models (LLMs).'
+    description: 'Foundational understanding of Large Language Models (LLMs).',
   },
   {
     id: 'ethical-generative-ai',
     title: 'Ethical Considerations for Generative AI',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Ethical Considerations for Generative AI.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/1 - Ethical Considerations for Generative AI.pdf',
-    description: 'Understanding the ethical implications and responsibilities in using Generative AI.'
+    description: 'Understanding the ethical implications and responsibilities in using Generative AI.',
   },
   {
     id: 'build-chatbot',
     title: 'Build Your First Chatbot',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Build Your First Chatbot.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/2 - Build Your First Chatbot.pdf',
-    description: 'Hands-on experience in creating a functional chatbot.'
+    description: 'Hands-on experience in creating a functional chatbot.',
   },
   {
     id: 'intro-rag',
     title: 'Introduction to Retrieval Augmented Generation',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Introduction to Retrieval Augmented Generation.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/3 - Introduction to Retrieval Augmented Generation.pdf',
-    description: 'Concepts and applications of Retrieval Augmented Generation (RAG).'
+    description: 'Concepts and applications of Retrieval Augmented Generation (RAG).',
   },
   {
     id: 'classifying-data-granite',
     title: 'Classifying Data Using IBM Granite',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Classifying Data Using IBM Granite.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/4 - Classifying Data Using IBM Granite.pdf',
-    description: 'Techniques for data classification leveraging IBM Granite models.'
+    description: 'Techniques for data classification leveraging IBM Granite models.',
   },
   {
     id: 'vector-embeddings',
-    title: 'Vector Embeddings: AI\'s Key to Meaning',
+    title: "Vector Embeddings: AI's Key to Meaning",
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Vector Embeddings- AIs Key to Meaning.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/5 - Vector Embeddings- AIs Key to Meaning.pdf',
-    description: 'Understanding vector embeddings and their role in AI semantics.'
+    description: 'Understanding vector embeddings and their role in AI semantics.',
   },
   {
     id: 'multiagent-systems',
     title: 'The Rise of Multiagent Systems',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/The Rise of Multiagent Systems.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/6 - The Rise of Multiagent Systems.pdf',
-    description: 'Exploring the architecture and benefits of multiagent systems.'
+    description: 'Exploring the architecture and benefits of multiagent systems.',
   },
   {
     id: 'ai-agents',
     title: 'Unleashing the Power of AI Agents',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Unleashing the Power of AI Agents.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/7 - Unleashing the Power of AI Agents.pdf',
-    description: 'Deep dive into the capabilities and applications of AI agents.'
+    description: 'Deep dive into the capabilities and applications of AI agents.',
   },
   {
     id: 'generative-ai-dev',
     title: 'Use Generative AI for Software Development',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Use Generative AI for Software Development.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/8 - Use Generative AI for Software Development.pdf',
-    description: 'Applying Generative AI tools to enhance software development processes.'
+    description: 'Applying Generative AI tools to enhance software development processes.',
   },
   {
     id: 'summarizing-data-granite',
     title: 'Summarizing Data Using IBM Granite',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Summarizing Data Using IBM Granite.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/9 - Summarizing Data Using IBM Granite.pdf',
-    description: 'Using IBM Granite for efficient data summarization.'
+    description: 'Using IBM Granite for efficient data summarization.',
   },
   {
     id: 'granite-models-dev',
     title: 'IBM Granite Models for Software Development',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/IBM Granite Models for Software Development.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/10 - IBM Granite Models for Software Development.pdf',
-    description: 'Leveraging IBM Granite models specifically for software development tasks.'
+    description: 'Leveraging IBM Granite models specifically for software development tasks.',
   },
   {
     id: 'text-to-speech-watson',
     title: 'Explore Text to Speech Using IBM Watson',
     issuer: 'IBM SkillsBuild',
     date: '2024',
+    group: 'completed',
     imageUrl: '/ibm-skillsbuild/images/Explore Text to Speech Using IBM Watson.jpg',
     credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/11 - Explore Text to Speech Using IBM Watson.pdf',
-    description: 'Implementing text-to-speech functionality using IBM Watson services.'
-  }
+    description: 'Implementing text-to-speech functionality using IBM Watson services.',
+  },
+  {
+    id: 'intro-ai',
+    title: 'Introduction to Artificial Intelligence',
+    issuer: 'IBM SkillsBuild',
+    date: '2024',
+    group: 'completed',
+    credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/12 - Introduction to Artificial Intelligence.pdf',
+    description: 'Core concepts, history, and real-world applications of artificial intelligence.',
+  },
+  {
+    id: 'nlp-computer-vision',
+    title: 'Natural Language Processing and Computer Vision',
+    issuer: 'IBM SkillsBuild',
+    date: '2024',
+    group: 'completed',
+    credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/13 - Natural Language Processing and Computer Vision.pdf',
+    description: 'Completed course covering NLP pipelines, text analysis, and computer vision tasks.',
+  },
+  {
+    id: 'ml-deep-learning',
+    title: 'Machine Learning and Deep Learning',
+    issuer: 'IBM SkillsBuild',
+    date: '2024',
+    group: 'completed',
+    credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/14 - Machine Learning and Deep Learning.pdf',
+    description: 'Completed course exploring classical machine learning and deep neural architectures.',
+  },
+  {
+    id: 'run-ai-watson-studio',
+    title: 'Run AI Models with IBM Watson Studio',
+    issuer: 'IBM SkillsBuild',
+    date: '2024',
+    group: 'completed',
+    credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/15 - Run AI Models with IBM Watson Studio.pdf',
+    description: 'Practical lab completion deploying and evaluating AI models using Watson Studio.',
+  },
+  {
+    id: 'completed-ai-ethics',
+    title: 'AI Ethics',
+    issuer: 'IBM SkillsBuild',
+    date: '2024',
+    group: 'completed',
+    credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/16 - AI Ethics.pdf',
+    description: 'Foundational coursework on accountability, privacy, and fairness in AI systems.',
+  },
+  {
+    id: 'completed-future-ai',
+    title: 'Your Future in AI: The Job Landscape',
+    issuer: 'IBM SkillsBuild',
+    date: '2024',
+    group: 'completed',
+    credentialUrl: '/ibm-skillsbuild/certificates/Completed Learning/17 - Your Future in AI- The Job Landscape.pdf',
+    description: 'Overview of emerging AI careers, required skills, and industry outlook.',
+  },
 ];

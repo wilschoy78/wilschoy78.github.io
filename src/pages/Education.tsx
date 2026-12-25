@@ -1,294 +1,308 @@
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Code, Users, ArrowRight, Play, ExternalLink, Award } from 'lucide-react';
+import { BookOpen, Code2, Users, ArrowRight, Play, ExternalLink, Award, ShieldCheck } from 'lucide-react';
 import { certifications } from '../data/certifications';
+import type { Certification } from '../types';
+
+const CertificateCard: React.FC<{ cert: Certification }> = ({ cert }) => {
+  const [imgError, setImgError] = useState(false);
+  const isCredly = cert.group === 'credly';
+
+  return (
+    <article className="card overflow-hidden flex flex-col h-full group">
+      <div className="relative h-44 overflow-hidden bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-800">
+        {cert.imageUrl && !imgError ? (
+          <img
+            src={cert.imageUrl}
+            alt={cert.title}
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div
+            className={`w-full h-full p-6 flex flex-col justify-between ${
+              isCredly
+                ? 'bg-gradient-to-br from-blue-950 via-slate-900 to-slate-900 text-white'
+                : 'bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 text-gray-900 dark:text-white'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              {isCredly ? (
+                <ShieldCheck className="w-7 h-7 text-blue-400" />
+              ) : (
+                <Award className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+              )}
+              <span
+                className={`text-xs font-medium tabular-nums ${
+                  isCredly ? 'text-blue-200' : 'text-gray-500 dark:text-gray-400'
+                }`}
+              >
+                {cert.date}
+              </span>
+            </div>
+            <p className="text-sm font-semibold leading-snug line-clamp-2">{cert.title}</p>
+          </div>
+        )}
+      </div>
+
+      <div className="p-5 flex-1 flex flex-col">
+        <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2 tabular-nums">
+          <span className="text-blue-600 dark:text-blue-400 font-medium">{cert.issuer}</span>
+          <span aria-hidden="true">·</span>
+          <span>{cert.date}</span>
+        </div>
+
+        <h3 className="text-base font-bold text-gray-900 dark:text-white mb-2 leading-snug line-clamp-2">
+          {cert.title}
+        </h3>
+
+        {cert.description && (
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed flex-1">
+            {cert.description}
+          </p>
+        )}
+
+        {cert.credentialUrl && (
+          <a
+            href={cert.credentialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline mt-auto pt-3 border-t border-gray-100 dark:border-gray-800"
+          >
+            <ExternalLink className="w-4 h-4 shrink-0" />
+            <span>View Certificate PDF</span>
+          </a>
+        )}
+      </div>
+    </article>
+  );
+};
 
 /**
- * Education page component showcasing educational content and teaching philosophy
- * Features the interactive 3D array presentation and educational approach
+ * Education page showcasing the interactive 3D array presentation, all 27 IBM/Credly certificates, and teaching philosophy.
  */
 export function Education() {
+  const [certFilter, setCertFilter] = useState<'all' | 'credly' | 'completed'>('all');
+
+  const credlyCount = useMemo(
+    () => certifications.filter((c) => c.group === 'credly').length,
+    []
+  );
+  const completedCount = useMemo(
+    () => certifications.filter((c) => c.group === 'completed').length,
+    []
+  );
+
+  const visibleCerts = useMemo(() => {
+    if (certFilter === 'all') return certifications;
+    return certifications.filter((c) => c.group === certFilter);
+  }, [certFilter]);
 
   const teachingPhilosophy = [
     {
       icon: BookOpen,
       title: 'Visual Learning',
-      description: 'Complex concepts become clear through interactive 3D visualizations and hands-on demonstrations.'
+      description:
+        'Complex concepts become clear through interactive 3D visualizations and hands-on demonstrations.',
     },
     {
-      icon: Code,
+      icon: Code2,
       title: 'Practical Application',
-      description: 'Every concept is reinforced with real-world coding examples and practical exercises.'
+      description:
+        'Every concept is reinforced with real-world coding examples and practical exercises.',
     },
     {
       icon: Users,
       title: 'Collaborative Growth',
-      description: 'Learning thrives in an environment of peer interaction and collaborative problem-solving.'
-    }
+      description:
+        'Learning thrives in an environment of peer interaction and collaborative problem-solving.',
+    },
+  ];
+
+  const filterTabs = [
+    { id: 'all' as const, label: `All (${certifications.length})` },
+    { id: 'credly' as const, label: `Credly Credentials (${credlyCount})` },
+    { id: 'completed' as const, label: `Completed Learning (${completedCount})` },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900 transition-colors duration-300">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="container mx-auto px-6 py-20"
-      >
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-16 transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Hero Section */}
-        <div className="text-center mb-16">
-          <motion.h1
-            initial={{ y: -50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-5xl font-bold text-gray-900 dark:text-white mb-6"
-          >
-            Educational Content
-          </motion.h1>
-          <motion.p
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto"
-          >
-            Exploring the fundamentals of computer science through interactive presentations and hands-on learning experiences.
-          </motion.p>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="text-center space-y-4"
+        >
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+            Educational Content & Credentials
+          </h1>
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+            Interactive computer science teaching materials paired with verified IBM SkillsBuild and
+            Credly AI credentials.
+          </p>
+        </motion.div>
 
         {/* Featured Educational Project */}
-        <motion.section
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="mb-20"
-        >
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
+        <section className="space-y-6">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center">
             Featured Presentation
           </h2>
-          
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
-            <div className="p-8">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                      <BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    <span className="text-sm font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide">
-                      Data Structures
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                    Interactive 3D Array Visualization
-                  </h3>
-                  
-                  <p className="text-gray-600 dark:text-gray-300 mb-6">
-                    A comprehensive 3D presentation exploring array data structures with interactive visualizations and real-time code examples. Perfect for understanding memory layout, operations, and performance characteristics.
-                  </p>
-                  
-                  <div className="space-y-4 mb-6">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                        <Users className="w-4 h-4" />
-                        <span>Beginner to Intermediate</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                        <BookOpen className="w-4 h-4" />
-                        <span>45 minutes</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                      <Code className="w-4 h-4" />
-                      <span>JavaScript, Three.js, WebGL, CSS3</span>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-3 mb-6">
-                    <h4 className="font-semibold text-gray-900 dark:text-white">Topics Covered:</h4>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span>Array Basics</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span>Memory Layout</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span>Operations</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        <span>Performance</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex gap-4">
-                    <a
-                      href="/arrays.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors"
-                    >
-                      <Play className="w-4 h-4" />
-                      Launch Presentation
-                    </a>
-                    <a
-                      href="/arrays.html"
-                      className="inline-flex items-center gap-2 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-lg font-medium transition-colors"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      Preview
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="relative">
-                  <div className="aspect-video bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900 dark:to-purple-900 rounded-xl flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <Play className="w-8 h-8 text-white ml-1" />
-                      </div>
-                      <p className="text-gray-600 dark:text-gray-300 font-medium">
-                        Interactive 3D Array Visualization
-                      </p>
-                    </div>
-                  </div>
+
+          <div className="card p-6 sm:p-8">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="space-y-5">
+                <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                  Data Structures · Beginner to Intermediate · 45 minutes
+                </p>
+
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Interactive 3D Array Visualization
+                </h3>
+
+                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  A comprehensive 3D presentation exploring array data structures with interactive
+                  visualizations and real-time code examples. Built for understanding memory layout,
+                  operations, and performance characteristics.
+                </p>
+
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Topics: Array Basics · Memory Layout · Operations · Performance
+                </p>
+
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <a
+                    href="/arrays.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary inline-flex items-center gap-2 py-2.5 px-5 text-sm whitespace-nowrap"
+                  >
+                    <Play className="w-4 h-4" />
+                    <span>Launch Presentation</span>
+                  </a>
+                  <a
+                    href="/arrays.html"
+                    className="btn-secondary inline-flex items-center gap-2 py-2.5 px-5 text-sm whitespace-nowrap"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Open Here</span>
+                  </a>
                 </div>
               </div>
+
+              <a
+                href="/arrays.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block aspect-video bg-gradient-to-br from-blue-900 via-slate-900 to-slate-950 rounded-xl flex items-center justify-center border border-gray-200 dark:border-gray-800 hover:border-blue-500 transition-colors group"
+              >
+                <div className="text-center space-y-3 p-6">
+                  <div className="w-14 h-14 bg-blue-600 group-hover:bg-blue-500 rounded-full flex items-center justify-center mx-auto transition-colors">
+                    <Play className="w-6 h-6 text-white ml-0.5" />
+                  </div>
+                  <p className="text-white font-medium text-sm">
+                    Interactive 3D Array Visualization
+                  </p>
+                  <p className="text-slate-300 text-xs">JavaScript · Three.js · WebGL</p>
+                </div>
+              </a>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Certifications Section */}
-        <motion.section
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.8 }}
-          className="mb-20"
-        >
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-            Certifications & Training
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
-            Continuous learning through industry-recognized certifications and specialized training programs, particularly in AI and emerging technologies.
-          </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={cert.id}
-                initial={{ y: 50, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.2 + index * 0.05, duration: 0.5 }}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden flex flex-col h-full hover:shadow-xl transition-shadow duration-300"
-              >
-                <div className="relative h-48 overflow-hidden bg-gray-100 dark:bg-gray-700">
-                  <img 
-                    src={cert.imageUrl} 
-                    alt={cert.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                  />
-                  <div className="absolute top-0 right-0 m-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
-                    {cert.date}
-                  </div>
-                </div>
-                
-                <div className="p-6 flex-grow flex flex-col">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Award className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                    <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                      {cert.issuer}
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-                    {cert.title}
-                  </h3>
-                  
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 flex-grow">
-                    {cert.description}
-                  </p>
-                  
-                  {cert.credentialUrl && (
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline mt-auto"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      View Certificate
-                    </a>
-                  )}
-                </div>
-              </motion.div>
+        <section className="space-y-8">
+          <div className="text-center space-y-3">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              Certifications & Training
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              All {certifications.length} local IBM SkillsBuild certificates and Credly digital
+              credentials, filterable by track with direct PDF access.
+            </p>
+          </div>
+
+          {/* Filter Tabs */}
+          <div className="flex justify-center">
+            <div
+              className="inline-flex flex-wrap justify-center gap-1 p-1 bg-gray-200/70 dark:bg-gray-800 rounded-lg"
+              role="tablist"
+              aria-label="Filter certificates"
+            >
+              {filterTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={certFilter === tab.id}
+                  onClick={() => setCertFilter(tab.id)}
+                  className={`px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap tabular-nums transition-colors duration-150 ${
+                    certFilter === tab.id
+                      ? 'bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                      : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleCerts.map((cert) => (
+              <CertificateCard key={cert.id} cert={cert} />
             ))}
           </div>
-        </motion.section>
+        </section>
 
         {/* Teaching Philosophy */}
-        <motion.section
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mb-20"
-        >
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+        <section className="space-y-8">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center">
             Teaching Philosophy
           </h2>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {teachingPhilosophy.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ y: 50, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.8 + index * 0.1, duration: 0.6 }}
-                className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg"
-              >
-                <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg w-fit mb-4">
-                  <item.icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {teachingPhilosophy.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="card p-6 space-y-3">
+                  <div className="p-2.5 bg-blue-50 dark:bg-blue-900/30 rounded-lg w-fit text-blue-600 dark:text-blue-400">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
-        </motion.section>
+        </section>
 
         {/* Call to Action */}
-        <motion.section
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 1.0, duration: 0.8 }}
-          className="text-center bg-blue-600 dark:bg-blue-700 rounded-2xl p-12"
-        >
-          <h2 className="text-3xl font-bold text-white mb-4">
-            Ready to Explore Data Structures?
-          </h2>
-          <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-            Dive into the interactive 3D array presentation and discover how data structures work at a fundamental level.
+        <section className="text-center bg-blue-600 dark:bg-blue-700 rounded-xl p-10 text-white space-y-4">
+          <h2 className="text-3xl font-bold tracking-tight">Ready to Explore Data Structures?</h2>
+          <p className="text-blue-100 text-base max-w-2xl mx-auto">
+            Dive into the interactive 3D array presentation and explore how arrays operate in memory.
           </p>
-          
-          <a
-            href="/arrays.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition-colors"
-          >
-            <Play className="w-5 h-5" />
-            Start Learning Now
-            <ArrowRight className="w-5 h-5" />
-          </a>
-        </motion.section>
-      </motion.div>
+          <div className="pt-2">
+            <a
+              href="/arrays.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white text-blue-600 hover:bg-gray-100 px-7 py-3 rounded-lg font-semibold transition-colors"
+            >
+              <Play className="w-4 h-4" />
+              <span>Start Learning Now</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+      </div>
     </div>
   );
-};
+}

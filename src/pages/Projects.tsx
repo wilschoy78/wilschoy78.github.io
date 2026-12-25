@@ -1,243 +1,204 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Filter, Calendar, Code } from 'lucide-react';
+import { ExternalLink, Github, Search, Code2 } from 'lucide-react';
 import { projects } from '../data/projects';
+import { ProjectPreview } from '../components/ui/ProjectPreview';
+
+const categoryOptions = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'web', label: 'Web' },
+  { id: 'api', label: 'API' },
+  { id: 'tool', label: 'Tool' },
+] as const;
 
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const categories = ['all', 'web', 'api'];
 
   const filteredProjects = useMemo(() => {
-    return projects.filter(project => {
+    const query = searchTerm.trim().toLowerCase();
+    return projects.filter((project) => {
       const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory;
-      const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           project.technologies.some(tech => tech.toLowerCase().includes(searchTerm.toLowerCase()));
+      const matchesSearch =
+        !query ||
+        project.title.toLowerCase().includes(query) ||
+        project.description.toLowerCase().includes(query) ||
+        (project.longDescription ?? '').toLowerCase().includes(query) ||
+        project.technologies.some((tech) => tech.toLowerCase().includes(query));
       return matchesCategory && matchesSearch;
     });
   }, [selectedCategory, searchTerm]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6
-      }
-    }
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.5
-      }
-    },
-    hover: {
-      y: -5,
-      transition: {
-        duration: 0.2
-      }
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-16 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-16 transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Header */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="space-y-12"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="text-center space-y-4"
         >
-          {/* Header */}
-          <motion.div variants={itemVariants} className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-              My Projects
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              A collection of projects I've worked on, showcasing different technologies 
-              and approaches to solving real-world problems.
-            </p>
-          </motion.div>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+            My Projects
+          </h1>
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            Production websites, ERPNext implementations, enterprise APIs, and interactive educational
+            tools built across 20+ years in software development.
+          </p>
+        </motion.div>
 
-          {/* Filters */}
-          <motion.div variants={itemVariants} className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-              {/* Category Filter */}
-              <div className="flex items-center space-x-4">
-                <Filter className="h-5 w-5 text-gray-600 dark:text-gray-400" />
-                <div className="flex flex-wrap gap-2">
-                  {categories.map((category) => (
-                    <button
-                      key={category}
-                      onClick={() => setSelectedCategory(category)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                        selectedCategory === category
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
-                      }`}
-                    >
-                      {category === 'all' ? 'All Projects' : category}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Search */}
-              <div className="flex-1 max-w-md">
-                <input
-                  type="text"
-                  placeholder="Search projects..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Projects Grid */}
-          <motion.div
-            variants={containerVariants}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        {/* Filters & Search */}
+        <div className="card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-gray-100 dark:bg-gray-800 rounded-lg w-fit"
+            role="group"
+            aria-label="Filter projects by category"
           >
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                variants={cardVariants}
-                whileHover="hover"
-                className="bg-white rounded-lg shadow-lg overflow-hidden group"
+            {categoryOptions.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-3.5 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
+                  selectedCategory === cat.id
+                    ? 'bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                }`}
               >
-                {/* Project Image */}
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={project.imageUrl}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  {project.featured && (
-                    <div className="absolute top-4 left-4">
-                      <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                        Featured
-                      </span>
-                    </div>
-                  )}
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-black bg-opacity-70 text-white px-2 py-1 rounded text-sm">
-                      {project.category}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Project Content */}
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xl font-bold text-gray-900">{project.title}</h3>
-                    <div className="flex items-center text-gray-500 text-sm">
-                      <Calendar className="h-4 w-4 mr-1" />
-                      <span>{project.endDate ? new Date(project.endDate).getFullYear() : 'Ongoing'}</span>
-                    </div>
-                  </div>
-                  
-                  <p className="text-gray-600 mb-4 line-clamp-3">{project.longDescription}</p>
-                  
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 3 && (
-                      <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">
-                        +{project.technologies.length - 3} more
-                      </span>
-                    )}
-                  </div>
-                  
-                  {/* Action Buttons */}
-                  <div className="flex space-x-3">
-                    {project.demoUrl && (
-                      <motion.a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <ExternalLink className="h-4 w-4 mr-2" />
-                        Live Demo
-                      </motion.a>
-                    )}
-                    {project.githubUrl && (
-                      <motion.a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <Github className="h-4 w-4 mr-2" />
-                        Code
-                      </motion.a>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
+                {cat.label}
+              </button>
             ))}
-          </motion.div>
+          </div>
 
-          {/* No Results */}
-          {filteredProjects.length === 0 && (
-            <motion.div
-              variants={itemVariants}
-              className="text-center py-12"
-            >
-              <Code className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No projects found</h3>
-              <p className="text-gray-600">
-                Try adjusting your search terms or category filter.
-              </p>
-            </motion.div>
-          )}
+          <div className="relative flex-1 max-w-md w-full">
+            <Search
+              className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              placeholder="Search projects or technologies..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+        </div>
 
-          {/* Call to Action */}
-          <motion.div variants={itemVariants} className="text-center bg-blue-600 rounded-lg p-8 text-white">
-            <h2 className="text-3xl font-bold mb-4">Interested in Working Together?</h2>
-            <p className="text-xl mb-6 opacity-90">
-              I'm always open to discussing new projects and opportunities.
+        {/* Projects Grid */}
+        {filteredProjects.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProjects.map((project) => {
+              const dateLabel = project.endDate
+                ? String(new Date(project.endDate).getFullYear())
+                : 'Ongoing';
+              const statusLabel = project.status === 'in-progress' ? 'In progress' : 'Completed';
+
+              return (
+                <motion.article
+                  key={project.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="card overflow-hidden flex flex-col group"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-800">
+                    <ProjectPreview
+                      project={project}
+                      className="transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2 tabular-nums">
+                      <span className="capitalize">{project.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{dateLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{statusLabel}</span>
+                    </div>
+
+                    <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2 leading-snug">
+                      {project.title}
+                    </h2>
+
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed line-clamp-3 flex-1">
+                      {project.longDescription || project.description}
+                    </p>
+
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-5">
+                      {project.technologies.join(' · ')}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium whitespace-nowrap"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          <span>Live Demo</span>
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors text-sm font-medium whitespace-nowrap"
+                        >
+                          <Github className="h-4 w-4" />
+                          <span>Source Code</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="card p-12 text-center space-y-3">
+            <Code2 className="h-12 w-12 text-gray-400 dark:text-gray-500 mx-auto" />
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+              No projects found
+            </h2>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Try adjusting your search terms or selecting a different category filter.
             </p>
-            <motion.a
-              href="/contact"
-              className="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('all');
+                setSearchTerm('');
+              }}
+              className="mt-2 inline-flex items-center px-4 py-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
+
+        {/* Call to Action */}
+        <div className="bg-blue-600 dark:bg-blue-700 rounded-xl p-10 text-center text-white space-y-4">
+          <h2 className="text-3xl font-bold tracking-tight">Interested in Working Together?</h2>
+          <p className="text-blue-100 max-w-xl mx-auto">
+            I'm available for enterprise web development, ERPNext consulting, and educational software
+            projects.
+          </p>
+          <div className="pt-2">
+            <Link
+              to="/contact"
+              className="inline-block bg-white text-blue-600 px-7 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
             >
               Get In Touch
-            </motion.a>
-          </motion.div>
-        </motion.div>
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );

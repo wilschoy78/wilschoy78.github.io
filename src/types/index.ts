@@ -5,9 +5,10 @@ export interface Project {
   description: string;
   longDescription?: string;
   technologies: string[];
-  imageUrl: string;
+  imageUrl?: string;
+  previewVariant?: 'analytics' | 'microservices' | 'java-ee';
   demoUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
   featured: boolean;
   category: 'web' | 'mobile' | 'api' | 'tool';
   status: 'completed' | 'in-progress' | 'planned';
@@ -19,8 +20,9 @@ export interface Project {
 export interface Skill {
   id: string;
   name: string;
-  category: 'frontend' | 'backend' | 'database' | 'tools' | 'other';
+  category: 'frontend' | 'backend' | 'database' | 'mobile' | 'erp-lms' | 'tools' | 'other';
   proficiency: 1 | 2 | 3 | 4 | 5; // 1-5 scale
+  yearsOfExperience?: number;
   icon?: string;
   description?: string;
 }
@@ -86,7 +88,8 @@ export interface Certification {
   title: string;
   issuer: string;
   date: string;
-  imageUrl: string;
+  group?: 'credly' | 'completed';
+  imageUrl?: string;
   credentialUrl?: string;
   description?: string;
 }
